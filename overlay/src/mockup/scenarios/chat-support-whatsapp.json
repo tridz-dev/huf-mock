@@ -1,0 +1,359 @@
+{
+ "name": "chat-support-whatsapp",
+ "description": "Support Triage reads WhatsApp tickets for Palm Interiors, drafts an Arabic/English reply and raises a replacement order. Open /chat/CONV-2201 and send \"Send the reply and book the courier\".",
+ "docs": {
+  "Agent": [
+   {
+    "name": "Sales Assistant",
+    "agent_name": "Sales Assistant",
+    "description": "Answers pricing questions and drafts quotations from ERPNext.",
+    "provider": "OpenAI",
+    "model": "gpt-5.1",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Sales Assistant-sp0",
+      "prompt_text": "Best price for 40 laptops for Al Noor Trading"
+     },
+     {
+      "name": "Sales Assistant-sp1",
+      "prompt_text": "Draft a quotation for Desert Rose Cafe"
+     },
+     {
+      "name": "Sales Assistant-sp2",
+      "prompt_text": "Which quotations expire this week?"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Support Triage",
+    "agent_name": "Support Triage",
+    "description": "Reads WhatsApp and email tickets, tags priority and drafts a reply.",
+    "provider": "Google",
+    "model": "gemini-3-pro",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Support Triage-sp0",
+      "prompt_text": "Summarise today's WhatsApp tickets"
+     },
+     {
+      "name": "Support Triage-sp1",
+      "prompt_text": "Draft a reply to the latest complaint"
+     },
+     {
+      "name": "Support Triage-sp2",
+      "prompt_text": "Which tickets are close to breaching SLA?"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Invoice Reconciler",
+    "agent_name": "Invoice Reconciler",
+    "description": "Matches bank lines to open invoices and flags mismatches.",
+    "provider": "Anthropic",
+    "model": "claude-sonnet-5-5",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Invoice Reconciler-sp0",
+      "prompt_text": "Which bank lines are unmatched?"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Lead Qualifier",
+    "agent_name": "Lead Qualifier",
+    "description": "Scores inbound leads and books discovery calls.",
+    "provider": "OpenAI",
+    "model": "gpt-5.1-mini",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Lead Qualifier-sp0",
+      "prompt_text": "Score today's new leads"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "HR Onboarding",
+    "agent_name": "HR Onboarding",
+    "description": "Walks new hires through policies and first-week tasks.",
+    "provider": "Anthropic",
+    "model": "claude-haiku-5-5",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "HR Onboarding-sp0",
+      "prompt_text": "Plan week one for a new hire"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Weekly Digest",
+    "agent_name": "Weekly Digest",
+    "description": "Sends leadership a Monday summary of sales, cash and support.",
+    "provider": "OpenAI",
+    "model": "gpt-5.1",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Weekly Digest-sp0",
+      "prompt_text": "Prepare the Monday digest"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   }
+  ]
+ },
+ "addDocs": {
+  "Agent Conversation": [
+   {
+    "name": "CONV-2201",
+    "title": "WhatsApp tickets this morning",
+    "agent": "Support Triage",
+    "owner": "maya@acme.example",
+    "user": "maya@acme.example",
+    "is_active": 1,
+    "status": "Active",
+    "channel": "Chat",
+    "model": "gemini-3-pro",
+    "project": "",
+    "tools_enabled": 1,
+    "execution_host": "server",
+    "creation": "2026-12-26 08:30:00.000000",
+    "modified": "2026-12-26 08:35:00.000000",
+    "last_activity": "2026-12-26 08:35:00.000000",
+    "total_messages": 5
+   }
+  ],
+  "Agent Message": [
+   {
+    "conversation": "CONV-2201",
+    "agent": "Support Triage",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 08:30:00.000000",
+    "modified": "2026-12-26 08:30:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2201-M01",
+    "kind": "Message",
+    "is_agent_message": 0,
+    "content": "Summarise this morning's WhatsApp tickets.",
+    "agent_run": "CONV-2201-R1"
+   },
+   {
+    "conversation": "CONV-2201",
+    "agent": "Support Triage",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 08:31:00.000000",
+    "modified": "2026-12-26 08:31:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "list_documents",
+    "tool_status": "Completed",
+    "tool_call_id": "call_CONV-2201-M02",
+    "tool_args": "{\"doctype\": \"HD Ticket\", \"filters\": {\"channel\": \"WhatsApp\", \"status\": \"Open\"}}",
+    "name": "CONV-2201-M02",
+    "kind": "Tool Result",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2201-R1",
+    "content": "{\"count\": 3}"
+   },
+   {
+    "conversation": "CONV-2201",
+    "agent": "Support Triage",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 08:32:00.000000",
+    "modified": "2026-12-26 08:32:00.000000",
+    "visibility": "Visible",
+    "status": "Success",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2201-M03",
+    "kind": "Message",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2201-R1",
+    "content": "Three open WhatsApp tickets since 07:00:\n\n| Ticket | Customer | Issue | Priority |\n|---|---|---|---|\n| #5102 | Palm Interiors | 2 of 12 chairs arrived damaged | **High** |\n| #5103 | Marina Logistics | Asking for invoice copy | Low |\n| #5104 | Oasis Facilities | Delivery slot change to Thursday | Medium |\n\n#5102 is a repeat buyer (AED 86k this year). I suggest a replacement rather than a refund."
+   },
+   {
+    "conversation": "CONV-2201",
+    "agent": "Support Triage",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 08:33:00.000000",
+    "modified": "2026-12-26 08:33:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2201-M04",
+    "kind": "Message",
+    "is_agent_message": 0,
+    "content": "Draft a reply for #5102 in English and Arabic.",
+    "agent_run": "CONV-2201-R2"
+   },
+   {
+    "conversation": "CONV-2201",
+    "agent": "Support Triage",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 08:34:00.000000",
+    "modified": "2026-12-26 08:34:00.000000",
+    "visibility": "Visible",
+    "status": "Success",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2201-M05",
+    "kind": "Message",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2201-R2",
+    "content": "**English**\n\n> Hi Fatima, sorry the two chairs arrived damaged. We are sending replacements tomorrow and our courier will collect the damaged ones at the same time. No action needed from you.\n\n**العربية**\n\n> مرحباً فاطمة، نعتذر عن وصول كرسيين متضررين. سنرسل البديل غداً وسيستلم المندوب الكرسيين المتضررين في نفس الوقت.\n\nReady to send on WhatsApp when you are."
+   }
+  ],
+  "Agent Run": [
+   {
+    "name": "CONV-2201-R1",
+    "conversation": "CONV-2201",
+    "agent": "Support Triage",
+    "status": "Success",
+    "is_child": 0,
+    "error_message": "",
+    "prompt": "Summarise this morning's WhatsApp tickets.",
+    "model": "gemini-3-pro",
+    "sequence": 1,
+    "creation": "2026-12-26 08:30:00.000000",
+    "modified": "2026-12-26 08:30:00.000000",
+    "owner": "maya@acme.example"
+   },
+   {
+    "name": "CONV-2201-R2",
+    "conversation": "CONV-2201",
+    "agent": "Support Triage",
+    "status": "Success",
+    "is_child": 0,
+    "error_message": "",
+    "prompt": "Draft a reply for #5102 in English and Arabic.",
+    "model": "gemini-3-pro",
+    "sequence": 2,
+    "creation": "2026-12-26 08:33:00.000000",
+    "modified": "2026-12-26 08:33:00.000000",
+    "owner": "maya@acme.example"
+   }
+  ]
+ },
+ "methods": {
+  "mockup.chat.replies": [
+   {
+    "match": "send",
+    "title": "WhatsApp tickets this morning",
+    "tools": [
+     {
+      "name": "send_whatsapp_template",
+      "args": {
+       "to": "+971 50 000 0142",
+       "template": "order_issue_reply"
+      },
+      "result": {
+       "status": "delivered"
+      }
+     },
+     {
+      "name": "create_document",
+      "args": {
+       "doctype": "Sales Order",
+       "customer": "Palm Interiors",
+       "items": "2 x Ergo Mesh Chair"
+      },
+      "result": {
+       "name": "SO-2026-01044"
+      }
+     }
+    ],
+    "reply": "Done:\n\n- WhatsApp reply **delivered** to Fatima at 08:41.\n- Replacement order **SO-2026-01044** created for 2 × Ergo Mesh Chair, no charge.\n- Courier pickup booked for tomorrow 10:00 to 12:00.\n\nTicket #5102 is set to *Waiting on customer*."
+   },
+   {
+    "reply": "Noted. I updated the ticket and will report back here."
+   }
+  ]
+ }
+}

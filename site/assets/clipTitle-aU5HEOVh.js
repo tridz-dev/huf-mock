@@ -1,0 +1,1 @@
+function c(s,t){const n=s.trim();if(n.length<=t)return n;const e=n.slice(0,t);if(/\s/.test(n[t]))return`${e.trimEnd()}…`;const r=e.match(/\s\S*$/);return`${(r?e.slice(0,r.index):e).trimEnd()}…`}const i={agent_list:32,recents_list:26};function o(s,t){return c(s,i[t??"recents_list"])}export{o as a,c};

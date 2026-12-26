@@ -1,0 +1,28 @@
+diff --git a/src/main.tsx b/src/main.tsx
+index 04cd098142..973c0113fc 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -10,10 +10,21 @@ import { initEmbedTheme } from './embed/theme';
+ initTheme();
+ initEmbedTheme();
+ 
+-createRoot(document.getElementById('root')!).render(
++async function boot() {
++  // UI mockup build: fake backend with seeded data (vite.mockup.config.ts).
++  if (import.meta.env.VITE_HUF_MOCKUP === '1') {
++    const { installMockup } = await import('./mockup/install');
++    installMockup();
++    await import('@/lib/frappe-sdk');
++    await import('axios');
++    await new Promise((r) => setTimeout(r, 0));
++  }
++  createRoot(document.getElementById('root')!).render(
+   <StrictMode>
+     <AppErrorBoundary>
+       <App />
+     </AppErrorBoundary>
+   </StrictMode>
+-);
++  );
++}
++void boot();

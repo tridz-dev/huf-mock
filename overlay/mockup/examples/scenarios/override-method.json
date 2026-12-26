@@ -1,0 +1,11 @@
+{
+  "name": "override-method",
+  "description": "Override what any whitelisted method returns. Value = the `message` the real backend would send.",
+  "methods": {
+    "huf.ai.flow.api.get_site_timezone": "Asia/Riyadh",
+    "huf.ai.knowledge.api.problems.get_problem_count": 3
+  },
+  "addDocs": {
+    "Agent": [ { "name": "Riyadh Desk", "agent_name": "Riyadh Desk", "provider": "Anthropic", "model": "claude-sonnet-5-5", "disabled": 0, "allow_chat": 1, "description": "Arabic and English front desk." } ]
+  }
+}

@@ -1,0 +1,1 @@
+const a=["Communication","Project Management","Search","Data Sources","Finance","Google","Developer","Cloud","Media","Other"],o=[{label:"All categories",value:"all"},...a.map(e=>({label:e,value:e}))];export{a,o as i};

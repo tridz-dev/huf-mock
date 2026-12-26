@@ -1,0 +1,1 @@
+function n(e,o,a=window.location.origin){return o==="Slack"?`${a}/api/method/huf.ai.gateways.slack_events.handle_slack_event?gateway_name=${encodeURIComponent(e)}`:`${a}/api/method/huf.ai.gateway_webhook.handle_gateway_webhook?gateway_name=${encodeURIComponent(e)}`}export{n as g};

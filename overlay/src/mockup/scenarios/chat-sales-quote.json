@@ -1,0 +1,403 @@
+{
+ "name": "chat-sales-quote",
+ "description": "Sales Assistant prices 25 espresso machines for Desert Rose Cafe, drafts the quotation (artifact) and emails it. Open /chat/CONV-2101; send \"Email it to Layla\" for the scripted finale, or start /chat?agent=Sales%20Assistant and ask about Desert Rose.",
+ "docs": {
+  "Agent": [
+   {
+    "name": "Sales Assistant",
+    "agent_name": "Sales Assistant",
+    "description": "Answers pricing questions and drafts quotations from ERPNext.",
+    "provider": "OpenAI",
+    "model": "gpt-5.1",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Sales Assistant-sp0",
+      "prompt_text": "Best price for 40 laptops for Al Noor Trading"
+     },
+     {
+      "name": "Sales Assistant-sp1",
+      "prompt_text": "Draft a quotation for Desert Rose Cafe"
+     },
+     {
+      "name": "Sales Assistant-sp2",
+      "prompt_text": "Which quotations expire this week?"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Support Triage",
+    "agent_name": "Support Triage",
+    "description": "Reads WhatsApp and email tickets, tags priority and drafts a reply.",
+    "provider": "Google",
+    "model": "gemini-3-pro",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Support Triage-sp0",
+      "prompt_text": "Summarise today's WhatsApp tickets"
+     },
+     {
+      "name": "Support Triage-sp1",
+      "prompt_text": "Draft a reply to the latest complaint"
+     },
+     {
+      "name": "Support Triage-sp2",
+      "prompt_text": "Which tickets are close to breaching SLA?"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Invoice Reconciler",
+    "agent_name": "Invoice Reconciler",
+    "description": "Matches bank lines to open invoices and flags mismatches.",
+    "provider": "Anthropic",
+    "model": "claude-sonnet-5-5",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Invoice Reconciler-sp0",
+      "prompt_text": "Which bank lines are unmatched?"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Lead Qualifier",
+    "agent_name": "Lead Qualifier",
+    "description": "Scores inbound leads and books discovery calls.",
+    "provider": "OpenAI",
+    "model": "gpt-5.1-mini",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Lead Qualifier-sp0",
+      "prompt_text": "Score today's new leads"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "HR Onboarding",
+    "agent_name": "HR Onboarding",
+    "description": "Walks new hires through policies and first-week tasks.",
+    "provider": "Anthropic",
+    "model": "claude-haiku-5-5",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "HR Onboarding-sp0",
+      "prompt_text": "Plan week one for a new hire"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   },
+   {
+    "name": "Weekly Digest",
+    "agent_name": "Weekly Digest",
+    "description": "Sends leadership a Monday summary of sales, cash and support.",
+    "provider": "OpenAI",
+    "model": "gpt-5.1",
+    "disabled": 0,
+    "allow_chat": 1,
+    "agent_modality": "Text",
+    "show_tool_execution_details": 1,
+    "run_immediately": 1,
+    "allow_file_upload": 1,
+    "autonaming_of_conversation_title": 1,
+    "starter_prompts": [
+     {
+      "name": "Weekly Digest-sp0",
+      "prompt_text": "Prepare the Monday digest"
+     }
+    ],
+    "agent_tool": [],
+    "agent_knowledge": [],
+    "agent_skill": [],
+    "owner": "maya@acme.example",
+    "modified": "2026-12-20 10:00:00.000000",
+    "creation": "2026-11-01 09:00:00.000000"
+   }
+  ]
+ },
+ "addDocs": {
+  "Agent Conversation": [
+   {
+    "name": "CONV-2101",
+    "title": "Espresso machines for Desert Rose Cafe",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "user": "maya@acme.example",
+    "is_active": 1,
+    "status": "Active",
+    "channel": "Chat",
+    "model": "gpt-5.1",
+    "project": "",
+    "tools_enabled": 1,
+    "execution_host": "server",
+    "creation": "2026-12-26 09:00:00.000000",
+    "modified": "2026-12-26 09:07:00.000000",
+    "last_activity": "2026-12-26 09:07:00.000000",
+    "total_messages": 7
+   }
+  ],
+  "Agent Message": [
+   {
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 09:00:00.000000",
+    "modified": "2026-12-26 09:00:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2101-M01",
+    "kind": "Message",
+    "is_agent_message": 0,
+    "content": "Desert Rose Cafe wants 25 La Marzocco Linea Micra machines for their new Dubai Mall branches. What can we offer?",
+    "agent_run": "CONV-2101-R1"
+   },
+   {
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 09:01:00.000000",
+    "modified": "2026-12-26 09:01:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "get_item_price",
+    "tool_status": "Completed",
+    "tool_call_id": "call_CONV-2101-M02",
+    "tool_args": "{\"item_code\": \"LM-LINEA-MICRA\", \"customer\": \"Desert Rose Cafe LLC\", \"qty\": 25}",
+    "name": "CONV-2101-M02",
+    "kind": "Tool Result",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2101-R1",
+    "content": "{\"price_list\": \"Silver\", \"rate\": 11900, \"currency\": \"AED\", \"stock_dubai\": 31}"
+   },
+   {
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 09:02:00.000000",
+    "modified": "2026-12-26 09:02:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "get_customer_summary",
+    "tool_status": "Completed",
+    "tool_call_id": "call_CONV-2101-M03",
+    "tool_args": "{\"customer\": \"Desert Rose Cafe LLC\"}",
+    "name": "CONV-2101-M03",
+    "kind": "Tool Result",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2101-R1",
+    "content": "{\"outstanding\": 0, \"orders_12m\": 7, \"credit_limit\": 250000}"
+   },
+   {
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 09:03:00.000000",
+    "modified": "2026-12-26 09:03:00.000000",
+    "visibility": "Visible",
+    "status": "Success",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2101-M04",
+    "kind": "Message",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2101-R1",
+    "content": "Desert Rose Cafe is a **Silver** customer with no outstanding balance and 7 orders this year.\n\n| Item | Qty | Rate (AED) | Amount (AED) |\n|---|---|---|---|\n| La Marzocco Linea Micra | 25 | 11,900 | 297,500 |\n| Volume discount (8%) | | | −23,800 |\n| Installation and barista training | 5 sites | 1,200 | 6,000 |\n| **Total before VAT** | | | **279,700** |\n\n31 units are in the Dubai warehouse, so delivery can start next week. The total is above their AED 250,000 credit limit, so I suggest 30% advance. Shall I draft the quotation?"
+   },
+   {
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 09:04:00.000000",
+    "modified": "2026-12-26 09:04:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2101-M05",
+    "kind": "Message",
+    "is_agent_message": 0,
+    "content": "Yes, draft it with 30% advance.",
+    "agent_run": "CONV-2101-R2"
+   },
+   {
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 09:05:00.000000",
+    "modified": "2026-12-26 09:05:00.000000",
+    "visibility": "Visible",
+    "status": "",
+    "tool_name": "create_document",
+    "tool_status": "Completed",
+    "tool_call_id": "call_CONV-2101-M06",
+    "tool_args": "{\"doctype\": \"Quotation\", \"party_name\": \"Desert Rose Cafe LLC\", \"payment_terms\": \"30% advance\"}",
+    "name": "CONV-2101-M06",
+    "kind": "Tool Result",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2101-R2",
+    "content": "{\"name\": \"SAL-QTN-2026-00427\", \"docstatus\": 0}"
+   },
+   {
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "owner": "maya@acme.example",
+    "creation": "2026-12-26 09:06:00.000000",
+    "modified": "2026-12-26 09:06:00.000000",
+    "visibility": "Visible",
+    "status": "Success",
+    "tool_name": "",
+    "tool_status": "",
+    "tool_call_id": "",
+    "tool_args": "",
+    "name": "CONV-2101-M07",
+    "kind": "Message",
+    "is_agent_message": 1,
+    "agent_run": "CONV-2101-R2",
+    "content": "Quotation **SAL-QTN-2026-00427** is saved as a draft.\n\n<artifact type=\"document\" title=\"Quotation SAL-QTN-2026-00427\">\n# Quotation SAL-QTN-2026-00427\n\n**Customer:** Desert Rose Cafe LLC, Dubai\n**Payment terms:** 30% advance, balance on delivery\n\n| # | Item | Qty | Amount (AED) |\n|---|---|---|---|\n| 1 | La Marzocco Linea Micra | 25 | 297,500 |\n| 2 | Volume discount (8%) | | -23,800 |\n| 3 | Installation and training | 5 | 6,000 |\n| | **Total before VAT** | | **279,700** |\n| | VAT 5% | | 13,985 |\n| | **Grand total** | | **293,685** |\n</artifact>"
+   }
+  ],
+  "Agent Run": [
+   {
+    "name": "CONV-2101-R1",
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "status": "Success",
+    "is_child": 0,
+    "error_message": "",
+    "prompt": "Desert Rose Cafe wants 25 La Marzocco Linea Micra machines for their new Dubai Mall branches. What can we offer?",
+    "model": "gpt-5.1",
+    "sequence": 1,
+    "creation": "2026-12-26 09:00:00.000000",
+    "modified": "2026-12-26 09:00:00.000000",
+    "owner": "maya@acme.example"
+   },
+   {
+    "name": "CONV-2101-R2",
+    "conversation": "CONV-2101",
+    "agent": "Sales Assistant",
+    "status": "Success",
+    "is_child": 0,
+    "error_message": "",
+    "prompt": "Yes, draft it with 30% advance.",
+    "model": "gpt-5.1",
+    "sequence": 2,
+    "creation": "2026-12-26 09:04:00.000000",
+    "modified": "2026-12-26 09:04:00.000000",
+    "owner": "maya@acme.example"
+   }
+  ]
+ },
+ "methods": {
+  "mockup.chat.replies": [
+   {
+    "match": "email",
+    "title": "Espresso machines for Desert Rose Cafe",
+    "tools": [
+     {
+      "name": "send_email",
+      "args": {
+       "to": "layla@desertrose.example",
+       "subject": "Quotation SAL-QTN-2026-00427",
+       "attach": "Quotation PDF"
+      },
+      "result": {
+       "sent": true
+      }
+     }
+    ],
+    "reply": "Sent. Layla Haddad (layla@desertrose.example) has the quotation as a PDF, with a note that the 30% advance secures delivery next week.\n\nI also set a follow-up for **Tuesday 10:00** in case she has not replied by then."
+   },
+   {
+    "match": "desert rose",
+    "title": "Desert Rose Cafe pricing",
+    "tools": [
+     {
+      "name": "get_item_price",
+      "args": {
+       "item_code": "LM-LINEA-MICRA",
+       "customer": "Desert Rose Cafe LLC",
+       "qty": 25
+      },
+      "result": {
+       "rate": 11900
+      }
+     }
+    ],
+    "reply": "Desert Rose Cafe is on the **Silver** price list.\n\n| Item | Qty | Rate (AED) | Amount (AED) |\n|---|---|---|---|\n| La Marzocco Linea Micra | 25 | 11,900 | 297,500 |\n| Volume discount (8%) | | | −23,800 |\n| **Total** | | | **273,700** |\n\nShall I draft the quotation?"
+   },
+   {
+    "reply": "Done. Anything else for Desert Rose Cafe?"
+   }
+  ]
+ }
+}

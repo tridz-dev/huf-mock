@@ -1,0 +1,1 @@
+function p(e){return e?e.split(/\r?\n/).map(r=>r.replace(/^\s*(?:(?:#{1,6}|>+|[-+]|\d+[.)])\s+|\*{1,3}(?=\S)|\*\s+)+/,"").replace(/^_{2,3}(?=\S)/,"")).filter(r=>r.trim()!=="").join(" ").replace(/(\*\*|__)(.+?)\1/g,"$2").replace(/\s{2,}/g," ").trim():""}export{p as d};
