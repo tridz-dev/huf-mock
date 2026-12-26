@@ -200,10 +200,7 @@ export const CHAT: Record<string, MethodFn> = {
   'huf.ai.agent.chat.set_conversation_tools_enabled': (p) => ({ success: true, conversation: p.conversation, tools_enabled: p.tools_enabled }),
   'huf.ai.agent.chat.set_conversation_status': () => ({ success: true }),
   'huf.ai.agent.chat.hard_delete_conversation': () => ({ success: true }),
-  'huf.ai.conversation.run_feedback_api.get_my_conversation_feedback': (p, _s, c) => {
-    const first = c.docs('Agent Message').find((m) => m.conversation === p.conversation && m.is_agent_message && m.kind === 'Message');
-    return first ? { [String(first.name)]: 'Thumbs Up' } : {};
-  },
+  'huf.ai.conversation.run_feedback_api.get_my_conversation_feedback': () => ({}),
   'huf.ai.conversation.run_feedback_api.submit_run_feedback': () => ({ success: true }),
   'huf.ai.tool_confirmation.get_pending': () => ({ confirmations: [] }),
   'huf.ai.project_api.list_projects': (_p, s) => (s === 'empty' ? [] : PROJECTS),

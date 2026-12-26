@@ -17,7 +17,7 @@ Legend: **NOW** works today with no new code. **LATER** needs the step listed.
 | Legacy PWA | `/home/ubuntu/Code/Huf/pwa_poc` | React 19, Vite, Tailwind 4 | 2026-11-10, `main` | Own web UI, deprecated | `fetch` to Huf site |
 | SPA extras | `frontend/src/pwa`, `src/deskai`, `src/embed` | part of this SPA | this worktree | `pwa/registerSW.ts` = service worker only; `deskai` = Desk AI adapters/tests; `embed` = iframe flow builder (`/huf/embed/...`, `mount.ts`) | axios, so mockable |
 
-Also useful: `/home/ubuntu/Code/Huf/huf_mobile/huf-mobile-design/project/*.dc.html` (Claude Design HTML prototypes of the
+Also useful: `/home/ubuntu/Code/Huf/huf_mobile/huf-mobile-design/project/*.dc.html` (HTML design prototypes of the
 mobile app: `HUF Mobile`, `HUF Screens`, `HUF Components`), and Android captures in `android/docs/screenshots/`.
 
 ## Desktop (Electron)

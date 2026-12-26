@@ -1,0 +1,9 @@
+{
+ "name": "First agent",
+ "description": "A fresh workspace: providers and models are connected but no agents exist yet. Shows the empty agents list and the New agent flow at /agents/new.",
+ "docs": {
+  "Agent": [],
+  "Agent Conversation": [],
+  "Agent Message": []
+ }
+}

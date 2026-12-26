@@ -46,6 +46,20 @@ const store = { get: (k: string) => { try { return sessionStorage.getItem(k); } 
 
 let active: Scenario = {};
 
+/** "ago:<minutes>" anywhere in a scenario becomes a Frappe datetime that many minutes before now, so stories never age. */
+function relativeDates<T>(v: T): T {
+  if (typeof v === 'string') {
+    const m = v.match(/^ago:(\d+(?:\.\d+)?)$/);
+    if (!m) return v;
+    const d = new Date(Date.now() - Number(m[1]) * 60_000);
+    const p = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.000000` as T;
+  }
+  if (Array.isArray(v)) return v.map(relativeDates) as T;
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, relativeDates(x)])) as T;
+  return v;
+}
+
 function loadScenario(): Scenario {
   const q = new URLSearchParams(location.search);
   if (q.get('scenario')) store.set('huf-mockup-scenario', q.get('scenario')!);
@@ -60,7 +74,7 @@ function loadScenario(): Scenario {
   }
   if (data) s = merge(s, decodeData(data));
   s = merge(s, (window as unknown as { __HUF_MOCK__?: Scenario }).__HUF_MOCK__);
-  return s;
+  return relativeDates(s);
 }
 
 function currentState(): State {
@@ -146,7 +160,7 @@ function route(method: string, url: string, params: Row, state: State): { status
     const doctype = decodeURIComponent(res[1]);
     const name = res[2] && decodeURIComponent(res[2]);
     if (!name) {
-      if (method === 'post') return { status: 200, data: { data: { ...params, name: params.name ?? `${doctype.slice(0, 4).toUpperCase()}-NEW`, doctype } } };
+      if (method === 'post') return { status: 200, data: { data: { ...params, name: params.name ?? params.agent_name ?? params.title ?? `${doctype.slice(0, 4).toUpperCase()}-NEW`, doctype } } };
       return { status: 200, data: { data: listFor(doctype, params, state) } };
     }
     if (method === 'delete') return { status: 202, data: { message: 'ok' } };
@@ -168,7 +182,9 @@ function bodyParams(config: InternalAxiosRequestConfig): Row {
   if (typeof config.data === 'string') body = (parse(config.data) as Row) || {};
   else if (config.data && !(config.data instanceof FormData)) body = config.data;
   const fromUrl = Object.fromEntries(new URL(config.url || '', location.origin).searchParams);
-  return { ...fromUrl, ...(config.params || {}), ...body };
+  // frappe-js-sdk's call.get sends params as URLSearchParams; spread them as plain keys.
+  const p = config.params instanceof URLSearchParams ? Object.fromEntries(config.params) : (config.params || {});
+  return { ...fromUrl, ...p, ...body };
 }
 
 const never = () => new Promise<never>(() => {});
@@ -197,7 +213,7 @@ export function installMockup(): void {
     get calls() { return [...seen]; },
     get missed() { return [...missed]; },
     scenarios: Object.keys(BUNDLED).map((k) => k.replace(/^\.\/scenarios\/|\.json$/g, '')),
-    set(s: Scenario) { active = merge(active, s); },
+    set(s: Scenario) { active = merge(active, relativeDates(s)); },
     reset() { active = loadScenario(); },
   };
 

@@ -31,7 +31,7 @@ const base = (i: number, agent_name: string, description: string, provider: stri
   agent_tool: [], agent_knowledge: [], agent_skill: [], agent_mcp_server: [], starter_prompts: [], default_plan: [],
   allowed_users: [], allowed_roles: [{ role: 'Sales User' }], allow_all_users: 0, allow_guest: false,
   allowed_models: [], decision_bindings: [], ssh_connections: [],
-  show_tool_execution_details: 1, autonaming_of_conversation_title: 1, allow_ask_user: 1, allow_rich_elements: 1,
+  show_tool_execution_details: 1, run_immediately: 1, autonaming_of_conversation_title: 1, allow_ask_user: 1, allow_rich_elements: 1,
   enable_memory: 0, reasoning_mode: 'Auto', reasoning_effort: 'Auto', reasoning_summary: 'None',
   max_turns: 12, history_limit: 30, max_knowledge_tokens: 6000, context_strategy: 'FIFO',
   desktop_access_cli: 'ask', desktop_access_files: 'allowed', desktop_access_skills: 'allowed', desktop_access_local_mcp: 'ask',

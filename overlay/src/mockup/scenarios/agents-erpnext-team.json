@@ -1,0 +1,343 @@
+{
+ "name": "ERPNext agent team",
+ "description": "A finance, sales, support and procurement team of agents for Acme Trading on ERPNext. Use with /agents and /agents/<name>#<tab>.",
+ "docs": {
+  "Agent": [
+   {
+    "name": "Finance Controller",
+    "agent_name": "Finance Controller",
+    "description": "Closes the month: reconciles banks, chases approvals and explains variances.",
+    "provider": "Anthropic",
+    "model": "claude-sonnet-5-5",
+    "disabled": 0,
+    "is_system": 0,
+    "allow_chat": 1,
+    "persist_conversation": 1,
+    "agent_modality": "Text",
+    "temperature": 0.2,
+    "top_p": 1,
+    "prompt_mode": "Local",
+    "instructions": "You are the Finance Controller for Acme Trading.\n\n- Reconcile bank statements daily against open invoices.\n- Explain P&L variances over 5% with document numbers.\n- Never post journal entries without approval.",
+    "owner": "maya@acme.example",
+    "last_run": "2026-12-26 09:12:00.000000",
+    "total_run": 1832,
+    "agent_color": "#16a34a",
+    "agent_tool": [
+     {
+      "tool": "get_bank_transactions"
+     },
+     {
+      "tool": "get_open_invoices"
+     },
+     {
+      "tool": "create_payment_entry"
+     },
+     {
+      "tool": "run_report"
+     }
+    ],
+    "agent_knowledge": [
+     {
+      "knowledge_source": "Finance close checklist",
+      "enabled": 1,
+      "mode": "Mandatory",
+      "priority": 10,
+      "max_chunks": 6,
+      "token_budget": 3000
+     }
+    ],
+    "agent_skill": [
+     {
+      "skill": "bank-reconciliation",
+      "mode": "Mandatory",
+      "auto_load": 1,
+      "priority": 10
+     }
+    ],
+    "agent_mcp_server": [],
+    "starter_prompts": [
+     {
+      "prompt_text": "Reconcile yesterday's Emirates NBD statement"
+     },
+     {
+      "prompt_text": "Why is freight 12% over budget this month?"
+     },
+     {
+      "prompt_text": "List invoices overdue by 60+ days"
+     }
+    ],
+    "allowed_roles": [
+     {
+      "role": "Accounts Manager"
+     },
+     {
+      "role": "Accounts User"
+     }
+    ],
+    "allowed_users": [],
+    "default_plan": [],
+    "allowed_models": [],
+    "decision_bindings": [],
+    "show_tool_execution_details": 1,
+    "allow_ask_user": 1,
+    "allow_rich_elements": 1,
+    "history_limit": 30,
+    "max_turns": 12,
+    "context_strategy": "FIFO",
+    "enable_prompt_caching": 1
+   },
+   {
+    "name": "Sales Desk",
+    "agent_name": "Sales Desk",
+    "description": "Prices requests, checks stock and drafts quotations for the sales team.",
+    "provider": "OpenAI",
+    "model": "gpt-5.1",
+    "disabled": 0,
+    "is_system": 0,
+    "allow_chat": 1,
+    "persist_conversation": 1,
+    "agent_modality": "Text",
+    "temperature": 0.2,
+    "top_p": 1,
+    "prompt_mode": "Local",
+    "instructions": "You are the Sales Desk for Acme Trading.\n\n- Use the customer's price list and live stock.\n- Keep discounts inside the Pricing policy.\n- Save quotations as drafts only.",
+    "owner": "maya@acme.example",
+    "last_run": "2026-12-26 09:12:00.000000",
+    "total_run": 2410,
+    "agent_color": "#2563eb",
+    "agent_tool": [
+     {
+      "tool": "get_customer"
+     },
+     {
+      "tool": "get_item_price"
+     },
+     {
+      "tool": "get_stock_balance"
+     },
+     {
+      "tool": "create_quotation"
+     },
+     {
+      "tool": "send_email"
+     }
+    ],
+    "agent_knowledge": [
+     {
+      "knowledge_source": "Pricing policy",
+      "enabled": 1,
+      "mode": "Mandatory",
+      "priority": 10,
+      "max_chunks": 6,
+      "token_budget": 3000
+     },
+     {
+      "knowledge_source": "Product catalogue 2026",
+      "enabled": 1,
+      "mode": "Optional",
+      "priority": 20,
+      "max_chunks": 6,
+      "token_budget": 3000
+     }
+    ],
+    "agent_skill": [
+     {
+      "skill": "quotation-writer",
+      "mode": "Mandatory",
+      "auto_load": 1,
+      "priority": 10
+     },
+     {
+      "skill": "price-negotiation",
+      "mode": "Mandatory",
+      "auto_load": 1,
+      "priority": 10
+     }
+    ],
+    "agent_mcp_server": [
+     {
+      "mcp_server": "HubSpot CRM",
+      "enabled": 1
+     }
+    ],
+    "starter_prompts": [
+     {
+      "prompt_text": "Best price for 40 Dell Latitude 7450 for Al Noor Trading?"
+     },
+     {
+      "prompt_text": "Draft a quotation for Gulf Retail Co"
+     },
+     {
+      "prompt_text": "Which items are low in stock in Dubai?"
+     }
+    ],
+    "allowed_roles": [
+     {
+      "role": "Sales User"
+     },
+     {
+      "role": "Sales Manager"
+     }
+    ],
+    "allowed_users": [],
+    "default_plan": [],
+    "allowed_models": [],
+    "decision_bindings": [],
+    "show_tool_execution_details": 1,
+    "allow_ask_user": 1,
+    "allow_rich_elements": 1,
+    "history_limit": 30,
+    "max_turns": 12,
+    "context_strategy": "FIFO",
+    "embed_enabled": 1,
+    "publishable_key": "pk_live_acme_sales_42ac",
+    "allowed_origins": "https://acme.example"
+   },
+   {
+    "name": "Support Desk",
+    "agent_name": "Support Desk",
+    "description": "Triages tickets, drafts replies and escalates refunds over policy.",
+    "provider": "Google",
+    "model": "gemini-3-pro",
+    "disabled": 0,
+    "is_system": 0,
+    "allow_chat": 1,
+    "persist_conversation": 1,
+    "agent_modality": "Text",
+    "temperature": 0.2,
+    "top_p": 1,
+    "prompt_mode": "Local",
+    "instructions": "You are the Support Desk for Acme Trading.\n\n- Tag priority and category on every new Issue.\n- Reply within the SLA tone from the Support handbook.\n- Escalate refunds over AED 2,000 to a person.",
+    "owner": "maya@acme.example",
+    "last_run": "2026-12-26 09:12:00.000000",
+    "total_run": 3975,
+    "agent_color": "#d97706",
+    "agent_tool": [
+     {
+      "tool": "get_issue"
+     },
+     {
+      "tool": "update_issue"
+     },
+     {
+      "tool": "search_knowledge"
+     },
+     {
+      "tool": "send_email"
+     }
+    ],
+    "agent_knowledge": [
+     {
+      "knowledge_source": "Support handbook",
+      "enabled": 1,
+      "mode": "Mandatory",
+      "priority": 10,
+      "max_chunks": 6,
+      "token_budget": 3000
+     }
+    ],
+    "agent_skill": [
+     {
+      "skill": "ticket-triage",
+      "mode": "Mandatory",
+      "auto_load": 1,
+      "priority": 10
+     }
+    ],
+    "agent_mcp_server": [
+     {
+      "mcp_server": "Zendesk",
+      "enabled": 1
+     }
+    ],
+    "starter_prompts": [
+     {
+      "prompt_text": "Triage the 10 newest tickets"
+     },
+     {
+      "prompt_text": "Draft a reply to ticket #4821"
+     }
+    ],
+    "allowed_roles": [
+     {
+      "role": "Support Team"
+     }
+    ],
+    "allowed_users": [],
+    "default_plan": [],
+    "allowed_models": [],
+    "decision_bindings": [],
+    "show_tool_execution_details": 1,
+    "allow_ask_user": 1,
+    "allow_rich_elements": 1,
+    "history_limit": 30,
+    "max_turns": 12,
+    "context_strategy": "FIFO",
+    "allow_guest": true
+   },
+   {
+    "name": "Procurement Buyer",
+    "agent_name": "Procurement Buyer",
+    "description": "Compares supplier quotes and raises purchase orders for approval.",
+    "provider": "Mistral",
+    "model": "mistral-large-3",
+    "disabled": 0,
+    "is_system": 0,
+    "allow_chat": 1,
+    "persist_conversation": 1,
+    "agent_modality": "Text",
+    "temperature": 0.2,
+    "top_p": 1,
+    "prompt_mode": "Local",
+    "instructions": "You are the Procurement Buyer for Acme Trading.\n\n- Compare at least three supplier quotations.\n- Raise draft purchase orders and route them for approval.",
+    "owner": "maya@acme.example",
+    "last_run": "2026-12-26 09:12:00.000000",
+    "total_run": 412,
+    "agent_color": "#9333ea",
+    "agent_tool": [
+     {
+      "tool": "run_report"
+     },
+     {
+      "tool": "send_email"
+     }
+    ],
+    "agent_knowledge": [
+     {
+      "knowledge_source": "ERPNext Items",
+      "enabled": 1,
+      "mode": "Mandatory",
+      "priority": 10,
+      "max_chunks": 6,
+      "token_budget": 3000
+     }
+    ],
+    "agent_skill": [],
+    "agent_mcp_server": [],
+    "starter_prompts": [
+     {
+      "prompt_text": "Compare quotes for 200 USB-C docks"
+     },
+     {
+      "prompt_text": "Which suppliers delivered late this quarter?"
+     }
+    ],
+    "allowed_roles": [
+     {
+      "role": "Purchase User"
+     }
+    ],
+    "allowed_users": [],
+    "default_plan": [],
+    "allowed_models": [],
+    "decision_bindings": [],
+    "show_tool_execution_details": 1,
+    "allow_ask_user": 1,
+    "allow_rich_elements": 1,
+    "history_limit": 30,
+    "max_turns": 12,
+    "context_strategy": "FIFO"
+   }
+  ]
+ }
+}

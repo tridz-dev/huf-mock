@@ -28,20 +28,18 @@ const AUTOMATIONS: Record<string, Array<[string, string, string, number]>> = {
 const TRIGGER_OF: Record<string, string> = {};
 Object.values(AUTOMATIONS).flat().forEach(([n, t]) => { TRIGGER_OF[n] = t; });
 
-const DRAFT_REPLY = `Al Noor Trading is on the **Gold** price list. For 40 x Dell Latitude 7450:
+const DRAFT_REPLY = `Al Noor Trading is on the Gold price list. 40 x Dell Latitude 7450 at AED 4,150 = AED 166,000. With the 6% volume discount the total is AED 156,040.
 
-| Item | Qty | Rate | Amount |
-|---|---|---|---|
-| Dell Latitude 7450 | 40 | AED 4,150 | AED 166,000 |
-| Volume discount (6%) | | | - AED 9,960 |
-| **Total** | | | **AED 156,040** |
-
-52 units are in stock in the Dubai warehouse, so delivery can be in 2 working days. Shall I draft the quotation?`;
+52 units are in stock in Dubai, so delivery can be in 2 working days. Shall I draft the quotation?`;
 
 export const AGENTS: Record<string, MethodFn> = {
   'huf.ai.agent.config_api.get_agent_section': (p, _s, c) => {
     const name = agentOf(p);
-    const a = findAgent(c, name) ?? { name, agent_name: name, modified: ago(5) };
+    // Unknown names (a just-duplicated or just-created agent) open as a copy of the first agent.
+    const first = c.docs('Agent')[0];
+    const a = findAgent(c, name) ?? (first
+      ? { ...first, name, agent_name: name === 'AGEN-NEW' ? `${first.agent_name} (copy)` : name, last_run: null, total_run: 0, modified: ago(0) }
+      : { name, agent_name: name, modified: ago(5) });
     return { name: a.name, section: p.section, modified: a.modified, values: a };
   },
   'huf.ai.agent.agent_form_api.get_workspace_default_model': () => ({ provider: 'OpenAI', model: 'gpt-5.1' }),

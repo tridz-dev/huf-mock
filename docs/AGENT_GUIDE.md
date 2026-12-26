@@ -56,6 +56,8 @@ Priority, lowest to highest: built-in seed, then `?scenario=`, then `?data=`, th
 - Find out what a screen calls: open it, then in the console run `hufMock.calls` (every API path) and `hufMock.missed`
   (methods with no data yet, so they show as empty). Put what you need into `methods` or `docs`.
 
+Dates: write `"ago:90"` for any datetime value (90 minutes before now) so a scenario never looks stale.
+
 Encode `?data=` in Node: `Buffer.from(JSON.stringify(s)).toString('base64url')`.
 
 ## 4. Playwright recipe (video or screenshots)
