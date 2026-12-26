@@ -1,0 +1,11 @@
+{
+  "name": "knowledge-first-source",
+  "description": "A brand-new knowledge source with no documents: the source page shows its 3-step onboarding (add documents, try a question, connect an agent). Open /knowledge/Warehouse%20SOPs.",
+  "docs": {
+    "Knowledge Source": [
+      { "name": "Warehouse SOPs", "source_name": "Warehouse SOPs", "description": "Picking, packing and dispatch procedures for the Jebel Ali warehouse.", "knowledge_type": "zvec", "embedding_provider": "OpenAI", "embedding_model": "text-embedding-3-small", "vector_dimension": 1536, "scope": "Site", "storage_mode": "Frappe File", "chunk_size": 512, "chunk_overlap": 50, "status": "Pending", "disabled": 0, "total_chunks": 0, "total_inputs": 0, "index_size_bytes": 0, "owner": "maya@acme.example", "modified": "2026-12-26 09:00:00.000000", "creation": "2026-12-26 09:00:00.000000" }
+    ],
+    "Knowledge Input": [],
+    "Agent Knowledge": []
+  }
+}

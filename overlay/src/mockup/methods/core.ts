@@ -10,8 +10,8 @@ const summary = (runs: number, failed: number) => ({
   run_count: runs, success_count: runs - failed, failed_count: failed,
   input_tokens: runs * 4200, output_tokens: runs * 900, cached_tokens: runs * 1800, cache_creation_tokens: runs * 200,
   total_cost: Math.round(runs * 1.9) / 100, unpriced_runs: 0, duration_ms_sum: runs * 3400, duration_count: runs,
-  success_rate: runs ? (runs - failed) / runs : null, average_duration_ms: runs ? 3400 : null,
-  cache_ratio: runs ? 0.3 : null, cost_source: ['provider_price'],
+  success_rate: runs ? Math.round(((runs - failed) / runs) * 1000) / 10 : null, average_duration_ms: runs ? 3400 : null,
+  cache_ratio: runs ? 38.4 : null, cost_source: ['provider_price'],
 });
 
 const analytics: Fn = (p, s) => {

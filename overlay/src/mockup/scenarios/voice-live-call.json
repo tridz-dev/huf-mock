@@ -1,0 +1,20 @@
+{
+  "name": "voice-live-call",
+  "description": "HR Onboarding agent with voice calls on. Open /chat/CONV-1005, click 'Talk to this agent': the call goes live and a scripted conversation streams in.",
+  "addDocs": {},
+  "docs": {
+    "Agent": [
+      { "name": "HR Onboarding", "agent_name": "HR Onboarding", "description": "Walks new hires through policies and first-week tasks.", "provider": "Anthropic", "model": "claude-haiku-5-5", "provider_brand": "Anthropic", "disabled": 0, "allow_chat": 1, "agent_modality": "Both", "voice_enabled": 1, "voice_engine": "elevenlabs_convai", "voice_config": "{\"voice_id\":\"aria\"}", "voice_greeting": "Hi, this is HR Onboarding. How can I help?", "voice_language": "en", "agent_tool": [], "agent_knowledge": [], "agent_skill": [], "starter_prompts": [] },
+      { "name": "Sales Assistant", "agent_name": "Sales Assistant", "description": "Answers pricing questions and drafts quotations from ERPNext.", "provider": "OpenAI", "model": "gpt-5.1", "provider_brand": "OpenAI", "disabled": 0, "allow_chat": 1, "agent_modality": "Both", "voice_enabled": 1, "agent_tool": [], "agent_knowledge": [], "agent_skill": [], "starter_prompts": [] }
+    ]
+  },
+  "methods": {
+    "mockup.voice.script": [
+      ["agent", "Hi Maya, this is HR Onboarding. How can I help?"],
+      ["user", "Daniel starts on Monday. What does his first week look like?"],
+      ["agent", "Monday is laptop setup and the security briefing, Tuesday he shadows support, and Wednesday he meets his buddy, Priya."],
+      ["user", "Great, send him the welcome email too."],
+      ["agent", "Done. The welcome email is on its way with the first-week plan attached."]
+    ]
+  }
+}

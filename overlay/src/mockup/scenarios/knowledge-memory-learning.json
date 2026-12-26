@@ -1,0 +1,10 @@
+{
+  "name": "knowledge-memory-learning",
+  "description": "Memory page right after the agent learned two new things in today's chat (adds to the built-in memories). Open /memory.",
+  "addDocs": {
+    "Memory Record": [
+      { "name": "MEM-5101", "title": "Al Noor wants delivery to Mussafah", "record_type": "Fact", "scope_type": "User", "scope_key": "maya@acme.example", "visibility": "Private", "status": "Active", "summary_text": "Al Noor Trading's new orders ship to their Mussafah warehouse in Abu Dhabi, not the Deira office.", "confidence": 0.93, "importance_score": 9, "tags": "customer,delivery", "agent": "Sales Assistant", "conversation": "CONV-1001", "projection_status": "Projected", "modified": "2026-12-26 09:30:00.000000" },
+      { "name": "MEM-5102", "title": "Always add ProSupport on laptop quotes", "record_type": "Preference", "scope_type": "User", "scope_key": "maya@acme.example", "visibility": "Private", "status": "Active", "summary_text": "When Maya asks for a laptop quotation, include the 3-year ProSupport line by default.", "confidence": 0.88, "importance_score": 8, "tags": "quotation", "agent": "Sales Assistant", "conversation": "CONV-1004", "projection_status": "Projected", "modified": "2026-12-26 09:31:00.000000" }
+    ]
+  }
+}

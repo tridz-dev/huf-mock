@@ -1,0 +1,1 @@
+import{u as i}from"./index-SWIua-xt.js";function l(){const{hasCapability:s}=i(),e=s("agent.view_all"),o=s("flows.use"),c=s("decision.run");return{canSeeAnalytics:e,canSeeFlowRuns:o,canSeeDecisions:c,allows:n=>n==="analytics"?e:n==="flow-runs"?o:n==="decisions"?c:!0}}export{l as u};

@@ -51,6 +51,17 @@ const BASE: Record<string, Record<string, unknown>[]> = {
   })),
 };
 
-/** Area seeds (seed/<area>.ts, each `export default { Doctype: rows }`) replace BASE per DocType. */
+/**
+ * Area seeds (seed/<area>.ts, each `export default { Doctype: rows }`). For a DocType seeded by any area, the
+ * area rows replace BASE; rows from several areas are combined, first one wins on a duplicate `name`.
+ */
 const AREAS = import.meta.glob('./seed/*.ts', { eager: true, import: 'default' }) as Record<string, Record<string, Record<string, unknown>[]>>;
-export const SEED: Record<string, Record<string, unknown>[]> = Object.assign({}, BASE, ...Object.values(AREAS));
+const combined: Record<string, Record<string, unknown>[]> = {};
+for (const area of Object.values(AREAS)) {
+  for (const [doctype, rows] of Object.entries(area)) {
+    const list = (combined[doctype] ??= []);
+    const names = new Set(list.map((r) => r.name));
+    for (const r of rows) if (!names.has(r.name)) { list.push(r); names.add(r.name); }
+  }
+}
+export const SEED: Record<string, Record<string, unknown>[]> = { ...BASE, ...combined };

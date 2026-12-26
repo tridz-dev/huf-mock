@@ -1,0 +1,28 @@
+{
+  "name": "dataapps-artifacts",
+  "description": "A chat reply with a chart artifact for /view/MSG-9101 and /artifact/ART-MSG-9101-0.",
+  "addDocs": {
+    "Agent Message": [
+      {
+        "name": "MSG-9100",
+        "conversation": "CONV-1003",
+        "role": "user",
+        "kind": "Message",
+        "content": "Chart the return reasons for December.",
+        "agent": "Support Triage",
+        "is_agent_message": 0,
+        "agent_run": "RUN-9100"
+      },
+      {
+        "name": "MSG-9101",
+        "conversation": "CONV-1003",
+        "role": "agent",
+        "kind": "Message",
+        "agent": "Support Triage",
+        "is_agent_message": 1,
+        "agent_run": "RUN-9100",
+        "content": "Here are December return reasons. Damage in transit leads, so I suggest reviewing packaging with Display World FZE.\n\n<artifact type=\"chart\" title=\"Return reasons, December 2026\"><div style={{fontFamily:\"Inter, sans-serif\",padding:\"20px\"}}><div style={{fontSize:\"18px\",fontWeight:700}}>Return reasons, December 2026</div><div style={{fontSize:\"13px\",color:\"#64748b\",marginBottom:\"12px\"}}>From the Return Requests table</div><div style={{display:\"flex\",alignItems:\"center\",gap:\"12px\",margin:\"8px 0\"}}><div style={{width:\"120px\",fontSize:\"13px\"}}>Damaged in transit</div><div style={{flex:1,background:\"#f1f5f9\",height:\"24px\",borderRadius:\"6px\"}}><div style={{width:\"100%\",background:\"#0ea5e9\",height:\"24px\",borderRadius:\"6px\"}}></div></div><div style={{width:\"40px\",textAlign:\"right\",fontWeight:600}}>7</div></div><div style={{display:\"flex\",alignItems:\"center\",gap:\"12px\",margin:\"8px 0\"}}><div style={{width:\"120px\",fontSize:\"13px\"}}>Dead on arrival</div><div style={{flex:1,background:\"#f1f5f9\",height:\"24px\",borderRadius:\"6px\"}}><div style={{width:\"71%\",background:\"#0ea5e9\",height:\"24px\",borderRadius:\"6px\"}}></div></div><div style={{width:\"40px\",textAlign:\"right\",fontWeight:600}}>5</div></div><div style={{display:\"flex\",alignItems:\"center\",gap:\"12px\",margin:\"8px 0\"}}><div style={{width:\"120px\",fontSize:\"13px\"}}>Wrong item</div><div style={{flex:1,background:\"#f1f5f9\",height:\"24px\",borderRadius:\"6px\"}}><div style={{width:\"43%\",background:\"#0ea5e9\",height:\"24px\",borderRadius:\"6px\"}}></div></div><div style={{width:\"40px\",textAlign:\"right\",fontWeight:600}}>3</div></div><div style={{display:\"flex\",alignItems:\"center\",gap:\"12px\",margin:\"8px 0\"}}><div style={{width:\"120px\",fontSize:\"13px\"}}>Changed mind</div><div style={{flex:1,background:\"#f1f5f9\",height:\"24px\",borderRadius:\"6px\"}}><div style={{width:\"29%\",background:\"#0ea5e9\",height:\"24px\",borderRadius:\"6px\"}}></div></div><div style={{width:\"40px\",textAlign:\"right\",fontWeight:600}}>2</div></div></div></artifact>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "channels-whatsapp-florist",
+  "description": "WhatsApp inbox for a Dubai florist: one live conversation with an order, a payment link and a confirmation template. Open /huf/channels/whatsapp/n/Desert%20Bloom%20Orders/activity/WCONV-9001",
+  "state": "populated",
+  "docs": {
+    "WhatsApp Conversation": [
+      {
+        "name": "WCONV-9001",
+        "gateway": "Desert Bloom Orders",
+        "contact": "Sara Al Ketbi",
+        "handle": "+971500009001",
+        "status": "ai",
+        "agent": "Sales Assistant",
+        "turns": [
+          [
+            "in",
+            "Hi! Can I get a bouquet of white lilies delivered to Dubai Marina today?",
+            22,
+            "customer"
+          ],
+          [
+            "out",
+            "Hello Sara! Yes, our white lily bouquet is AED 295 with same-day delivery to Dubai Marina. Would you like a card message?",
+            21,
+            "agent"
+          ],
+          [
+            "in",
+            "Yes please: Happy anniversary, love you always.",
+            18,
+            "customer"
+          ],
+          [
+            "out",
+            "Lovely. Delivery slot 6 to 8 pm today. Here is your payment link: https://pay.desertbloom.example/l/wao-0042",
+            17,
+            "agent"
+          ],
+          [
+            "out",
+            "Payment received, thank you Sara! Order WAO-0042 is confirmed for today, 6 to 8 pm.",
+            9,
+            "template"
+          ],
+          [
+            "in",
+            "Amazing, thank you!",
+            8,
+            "customer"
+          ]
+        ]
+      },
+      {
+        "name": "WCONV-9002",
+        "gateway": "Desert Bloom Orders",
+        "contact": "Mohammed Rashed",
+        "handle": "+971500009002",
+        "status": "handed_off",
+        "agent": "Sales Assistant",
+        "turns": [
+          [
+            "in",
+            "The roses I got yesterday are wilting already.",
+            90,
+            "customer"
+          ],
+          [
+            "out",
+            "I am sorry to hear that, Mohammed. I have passed this to our florist team so they can arrange a replacement.",
+            89,
+            "agent"
+          ]
+        ]
+      }
+    ],
+    "WhatsApp Order": [
+      {
+        "name": "WAO-0042",
+        "gateway": "Desert Bloom Orders",
+        "contact_handle": "+971500009001",
+        "total": 295,
+        "currency": "AED",
+        "status": "Confirmed",
+        "payment_status": "Paid",
+        "creation": "2026-12-26 09:00:00.000000",
+        "conversation": "WCONV-9001",
+        "payment_link": "https://pay.desertbloom.example/l/wao-0042"
+      }
+    ]
+  }
+}

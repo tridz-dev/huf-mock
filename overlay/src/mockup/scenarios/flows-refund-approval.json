@@ -1,0 +1,43 @@
+{
+  "name": "flows-refund-approval",
+  "description": "One custom flow graph (refund request: AI router, manager approval, doc update). Open /flows/FLOW-201. Shows how to compose any graph through methods.get_flow_definition.",
+  "state": "populated",
+  "docs": {
+    "Flow Definition": [
+      { "name": "FLOW-201", "flow_id": "FLOW-201", "flow_name": "Refund Request", "description": "Routes refund requests by size and asks a manager for big ones.", "category": "Support", "status": "Active", "version": 2, "schema_version": "1.0.0" }
+    ]
+  },
+  "methods": {
+    "huf.ai.flow.listing.cards.list_flow_cards": {
+      "total": 1,
+      "items": [
+        { "flow_id": "FLOW-201", "flow_name": "Refund Request", "description": "Routes refund requests by size and asks a manager for big ones.", "category": "Support", "status": "Active", "version": 2,
+          "trigger": { "type": "webhook" }, "steps": [{ "type": "agent.run" }, { "type": "router.llm" }, { "type": "human.approval" }, { "type": "doc.update" }], "step_count": 6,
+          "last_run": { "status": "Waiting Approval", "stale": false, "at": "2026-12-26T08:10:00Z" } }
+      ]
+    },
+    "huf.ai.flow.api.get_flow_definition": {
+      "name": "FLOW-201", "flow_id": "FLOW-201", "flow_name": "Refund Request", "description": "Routes refund requests by size and asks a manager for big ones.",
+      "category": "Support", "status": "Active", "version": 2, "schema_version": "1.0.0",
+      "definition_json": {
+        "schema_version": "1.0.0", "profile": "flow", "fingerprint": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "entry": ["trigger"],
+        "nodes": [
+          { "id": "trigger", "type": "trigger.webhook", "_label": "Refund request received", "_position": { "x": 0, "y": 0 }, "config": { "method": "POST", "secret": "set", "secret_hidden": true }, "next": "read" },
+          { "id": "read", "type": "agent.run", "_label": "Read the request", "_position": { "x": 0, "y": 130 }, "config": { "agent": "Support Triage", "prompt": "Find the order, the amount and the reason in: {input.message}" }, "next": "route" },
+          { "id": "route", "type": "router.llm", "_label": "How big is it?", "_position": { "x": 0, "y": 260 }, "config": { "prompt": "Pick a path from the refund amount.", "options": [ { "label": "Under 100", "node_id": "auto" }, { "label": "100 or more", "node_id": "approve" } ], "default": "approve" } },
+          { "id": "auto", "type": "doc.update", "_label": "Refund automatically", "_position": { "x": -290, "y": 390 }, "config": { "doctype": "Sales Invoice", "name": "{input.invoice}", "values": { "status": "Return" } }, "next": "done" },
+          { "id": "approve", "type": "human.approval", "_label": "Manager approval", "_position": { "x": 290, "y": 390 }, "config": { "title": "Refund for {input.customer}", "message": "Approve this refund?", "approver_type": "role", "approver_role": "Support Lead", "approve_next": "auto", "reject_next": "tell" } },
+          { "id": "tell", "type": "send.message", "_label": "Tell the customer", "_position": { "x": 290, "y": 520 }, "config": { "gateway": "Email", "category": "service", "recipient": "{input.email}", "text": "We could not approve this refund." }, "next": "no" },
+          { "id": "done", "type": "output", "_label": "Refunded", "_position": { "x": -290, "y": 520 }, "config": { "value": null, "outcome": { "label": "Refunded", "tone": "good" } } },
+          { "id": "no", "type": "output", "_label": "Declined", "_position": { "x": 290, "y": 650 }, "config": { "value": null, "outcome": { "label": "Declined", "tone": "bad" } } }
+        ],
+        "contract": {
+          "input_schema": { "type": "object" }, "output_schema": { "type": "object" }, "applies_when": [],
+          "permission_envelope": { "read": [], "write": [{ "doctype": "Sales Invoice" }], "http": "none", "code": "none" },
+          "limits": { "max_nodes": 200, "max_rows": 10000, "max_output_bytes": 1000000, "max_parallel_calls": 4, "max_foreach_iterations": 1000, "max_external_calls": 200, "max_writes": 100, "max_wall_time_ms": 300000, "fail_closed": true }
+        }
+      }
+    }
+  }
+}

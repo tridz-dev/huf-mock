@@ -4,6 +4,9 @@ import { synthDoc } from '../synth';
 
 function filtered(rows: Row[], filters: unknown): Row[] {
   if (typeof filters === 'string') { try { filters = JSON.parse(filters); } catch { /* keep */ } }
+  // {field: value} or {field: [op, value]} filters become [[field, op, value]].
+  if (filters && typeof filters === 'object' && !Array.isArray(filters))
+    filters = Object.entries(filters as Record<string, unknown>).map(([k, v]) => (Array.isArray(v) ? [k, v[0], v[1]] : [k, '=', v]));
   if (!Array.isArray(filters)) return rows;
   return rows.filter((r) => filters.every((f) => {
     if (!Array.isArray(f)) return true;

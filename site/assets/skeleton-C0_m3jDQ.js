@@ -1,0 +1,1 @@
+import{j as o}from"./ui-Vmye_C31.js";import{e as s}from"./index-SWIua-xt.js";function m({className:e,...r}){return o.jsx("div",{className:s("animate-pulse rounded-md bg-paper-deep",e),...r})}export{m as S};

@@ -1,0 +1,20 @@
+{
+  "name": "voice-meetings-board",
+  "description": "Meetings list with one meeting being recorded, one summarizing and finished ones; MEET-501 has a full transcript, summary and chat.",
+  "docs": {
+    "Meeting": [
+      { "name": "MEET-501", "title": "Board prep: Q1 numbers", "status": "Completed", "participants": "Maya Rahman, Sara Ali, Omar Haddad", "duration_seconds": 1800, "chunk_count": 3, "started_at": "2026-12-26T07:00:00Z", "stopped_at": "2026-12-26T07:30:00Z", "modified": "2026-12-26 07:31:00", "summary": "## Headline\nQ1 revenue is AED 11.4M, 7% over plan.\n\n## Key Points\n- Gross margin held at 31%.\n- Receivables over 60 days dropped to AED 0.9M.\n\n## Decisions\n- Present the margin story first, cash second.\n\n## Action Items\n- [ ] **Sara Ali**: final cash slide by Thursday\n- [ ] **Omar Haddad**: top 10 customers chart" },
+      { "name": "MEET-502", "title": "Design review", "status": "Recording", "duration_seconds": 420, "chunk_count": 9, "started_at": "2026-12-26T09:00:00Z", "modified": "2026-12-26 09:07:00", "summary": "" },
+      { "name": "MEET-503", "title": "Partner call: Desert Logistics", "status": "Summarizing", "duration_seconds": 1500, "chunk_count": 33, "started_at": "2026-12-26T08:00:00Z", "stopped_at": "2026-12-26T08:25:00Z", "modified": "2026-12-26 08:26:00", "summary": "" }
+    ],
+    "Meeting Recording Chunk": [
+      { "name": "C1", "meeting": "MEET-501", "sequence": 0, "upload_status": "Transcribed", "duration_seconds": 600, "transcript_text": "Sara Ali: Revenue closed at 11.4 million, seven percent over plan." },
+      { "name": "C2", "meeting": "MEET-501", "sequence": 1, "upload_status": "Transcribed", "duration_seconds": 600, "transcript_text": "Omar Haddad: Margin held at 31 percent even with the laptop discount." },
+      { "name": "C3", "meeting": "MEET-501", "sequence": 2, "upload_status": "Transcribed", "duration_seconds": 600, "transcript_text": "Maya Rahman: Let us lead with margin, then cash. Sara, can you finish the cash slide by Thursday?" }
+    ],
+    "Meeting Chat Message": [
+      { "name": "MC1", "meeting": "MEET-501", "role": "user", "content": "What is Sara doing next?" },
+      { "name": "MC2", "meeting": "MEET-501", "role": "assistant", "content": "Sara Ali finishes the **cash slide by Thursday**." }
+    ]
+  }
+}

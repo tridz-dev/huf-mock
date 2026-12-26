@@ -106,6 +106,9 @@ function ctx(state: State): Ctx {
 }
 
 function applyFilters(rows: Row[], filters: unknown): Row[] {
+  // {field: value} or {field: [op, value]} filters become [[field, op, value]].
+  if (filters && typeof filters === 'object' && !Array.isArray(filters))
+    filters = Object.entries(filters as Record<string, unknown>).map(([k, v]) => (Array.isArray(v) ? [k, v[0], v[1]] : [k, '=', v]));
   if (!Array.isArray(filters)) return rows;
   return rows.filter((r) => filters.every((f) => {
     if (!Array.isArray(f)) return true;
@@ -132,7 +135,16 @@ function sortRows(rows: Row[], orderBy: unknown): Row[] {
 function listFor(doctype: string, params: Row, state: State): Row[] {
   if (state === 'empty') return [];
   const fields = (parse(params.fields) as string[]) || [];
-  const rows = sortRows(applyFilters(docsFor(doctype, fields), parse(params.filters)), params.order_by);
+  let rows = sortRows(applyFilters(docsFor(doctype, fields), parse(params.filters)), params.order_by);
+  // Grouped counts: fields like ["knowledge_source", "count(name) as count"] with group_by.
+  const countField = fields.find((f) => /count\(/i.test(f));
+  if (countField && params.group_by) {
+    const key = String(params.group_by).replace(/`/g, '').split('.').pop()!.trim();
+    const alias = countField.split(/\s+as\s+/i)[1]?.trim().replace(/`/g, '') || 'count';
+    const groups = new Map<unknown, number>();
+    rows.forEach((r) => groups.set(r[key], (groups.get(r[key]) ?? 0) + Number(r.count ?? 1)));
+    rows = [...groups].map(([k, n]) => ({ [key]: k, [alias]: n }));
+  }
   const start = Number(params.limit_start ?? params.start ?? 0) || 0;
   const limit = Number(params.limit ?? params.limit_page_length ?? 0) || rows.length;
   return rows.slice(start, start + limit);
