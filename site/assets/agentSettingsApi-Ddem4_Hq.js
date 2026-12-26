@@ -1,0 +1,1 @@
+import{o as e,q as o}from"./index-DwvrgiKO.js";const n="Agent Settings",r="Agent Settings";async function g(){try{return await e.getDoc(n,r)}catch(t){o(t,"Error fetching Agent Settings")}}async function s(t){try{return await e.updateDoc(n,r,t),await e.getDoc(n,r)}catch(a){o(a,"Error saving Agent Settings")}}export{g,s as u};

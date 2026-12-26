@@ -90,7 +90,7 @@ const Agent: Row[] = [
     voice_config: JSON.stringify({ voice_id: 'Rachel', stability: 0.5 }),
     tts_model: 'eleven-multilingual-v3', tts_voice: 'Rachel', stt_model: 'gpt-4o-transcribe',
     image_generation_model: 'gpt-image-1',
-    embed_enabled: 1, publishable_key: 'pk_live_acme_7f3a92c1d4', allowed_origins: 'https://acme.example\nhttps://shop.acme.example',
+    embed_enabled: 1, publishable_key: 'pk_demo_acme_7f3a92c1d4', allowed_origins: 'https://acme.example\nhttps://shop.acme.example',
     allow_file_upload: 1, enable_ocr: 1, max_upload_size_mb: 25,
     allow_document_artifacts: 1, enable_multi_run: 0,
     default_plan: [
@@ -113,7 +113,7 @@ const Agent: Row[] = [
     agent_knowledge: knowledge(['Support handbook', 'Mandatory', 'Tone, SLAs and refund rules.']),
     agent_skill: skills(['ticket-triage', 'Ticket triage', 'Mandatory']),
     agent_mcp_server: mcp('Zendesk'),
-    allowed_roles: [{ role: 'Support Team' }], allow_guest: true, embed_enabled: 1, publishable_key: 'pk_live_acme_support_19bd',
+    allowed_roles: [{ role: 'Support Team' }], allow_guest: true, embed_enabled: 1, publishable_key: 'pk_demo_acme_support_19bd',
     starter_prompts: starters('Triage the 10 newest tickets', 'Draft a reply to ticket #4821'),
   }),
   base(4, 'Lead Qualifier', 'Scores inbound leads and books discovery calls.', 'OpenAI', 'gpt-5.1-mini', {

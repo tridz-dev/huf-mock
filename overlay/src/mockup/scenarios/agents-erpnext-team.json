@@ -190,7 +190,7 @@
     "max_turns": 12,
     "context_strategy": "FIFO",
     "embed_enabled": 1,
-    "publishable_key": "pk_live_acme_sales_42ac",
+    "publishable_key": "pk_demo_acme_sales_42ac",
     "allowed_origins": "https://acme.example"
    },
    {
